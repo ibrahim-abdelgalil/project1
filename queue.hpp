@@ -4,6 +4,7 @@ using namespace std;
 
 class attendancequeue
 {
+    public:
     struct attendee
     {
         string attended_event;
