@@ -1,7 +1,6 @@
 #include <iostream>
 #include <string>
 using namespace std;
-// change null to nullptr
 struct event
 {
     int id;
