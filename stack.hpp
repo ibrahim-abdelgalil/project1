@@ -1,6 +1,6 @@
 //undo
 #ifndef STACK_HPP
-#define sTACK_HPP
+#define STACK_HPP
 #include<iostream>
 #include<string>
 #include"event.hpp"
@@ -23,7 +23,7 @@ typedef struct stacknode_attendence
 stacknode_event *stacktop_event=NULL;
 stacknode_attendence *stacktop_att=NULL;
 
- void pushevent(event&ev)
+ void pushevent(event ev)
 {
     stacknode_event *newnode=new stacknode_event;
     if(newnode==NULL)
@@ -57,7 +57,7 @@ event popevent()
     }
     
 }
-void pushattendence(attendancequeue&at)
+void pushattendence(attendancequeue at)
 {
     stacknode_attendence *newnode=new stacknode_attendence;
     if(newnode==NULL)
