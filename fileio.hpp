@@ -1,22 +1,69 @@
 #ifndef FILEIO_HPP
 #define FILEIO_HPP
-#include<iostream>
-#include<fstream>
+
+#include <iostream>
+#include <fstream>
+#include <string>
+#include "event.hpp"
+#include "queue.hpp"
+
 using namespace std;
-int main()
+
+void write_file_header()
 {
-    fstream myfile;
-    myfile.open("file.txt",ios::out);
-    if(myfile.is_open())
+    ofstream myfile("file.txt", ios::out);
+    if (myfile.is_open())
     {
-        myfile<<"hello";
+        myfile << "WELCOME TO TEAM 1 TXT FILE\n";
+        myfile << "==========================\n";
         myfile.close();
     }
-    myfile.open("file.txt",ios::app);
-    if(myfile.is_open())
+    else
     {
-        myfile<<"\nhello2";
-        myfile.close();
+        cout << "Failed to open file for writing.\n";
     }
 }
+
+void append_events(event *ev)
+{
+    ofstream myfile("file.txt", ios::app);
+    if (!myfile.is_open())
+    {
+        cout << "Failed to open file for appending.\n";
+        return;
+    }
+    event *current = ev;
+    while (current != NULL)
+    {
+        myfile << "Event Name: " << current->name << "\n";
+        myfile << "Event ID: " << current->id << "\n";
+        myfile << "----------------------\n";
+        current = current->next;
+    }
+    myfile.close();
+}
+void append_attendance(attendancequeue *at)
+{
+    if (at == NULL || at->head == NULL)
+    {
+        cout << "No attendance data to write.\n";
+        return;
+    }
+
+    ofstream myfile("file.txt", ios::app);
+    if (!myfile.is_open())
+    {
+        cout << "Failed to open file for appending.\n";
+        return;
+    }
+    attendancequeue::attendee *current = at->head;
+    while (current != NULL)
+    {
+        myfile << current->attendee_name << " attended " << current->attended_event << "\n";
+        myfile << "----------------------\n";
+        current = current->next;
+    }
+    myfile.close();
+}
+
 #endif
