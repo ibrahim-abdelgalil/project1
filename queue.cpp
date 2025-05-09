@@ -76,7 +76,7 @@ class attendancequeue
 
   
      while (curr != NULL) {
-       {
+       
       
          prev = curr;
          curr = curr->next;
