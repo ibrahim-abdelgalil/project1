@@ -64,42 +64,48 @@ class attendancequeue
 
     }
 
-   attendee* remove_lastattendee () {
-     if (isempty()) {
-         cout << "NO ATTENDANCE REGISTERED." << endl;
-         return;
-     }
+  attendee remove_lastattendee () {
+    if (isempty()) {
+        cout << "NO ATTENDANCE REGISTERED." << endl;
+        return;
+    }
 
-     attendee* curr = head;
-     attendee* prev = NULL;
-     attendee* temp;
+    attendee* curr = head;
+    attendee* prev = NULL;
+    attendee temp;
 
   
-     while (curr != NULL) {
-       
+    while (curr != NULL) {
       
-         prev = curr;
-         curr = curr->next;
-     }
-       //if only one attendee
-     if (curr == head && curr==rear) {
-         temp = curr;
-         delete curr;
-         head = rear = NULL;
-     }
-
-     else  {
-         prev->next = NULL;
-         rear = prev;
-         temp = curr;
-         delete curr;
-     }
-    
      
-     length--;
-     cout << "Last attendee  removed." << endl;
-     return temp;
- }
+        prev = curr;
+        curr = curr->next;
+    }
+      //if only one 
+    if (curr == head && curr==rear) {
+        temp.attended_event = curr->attended_event;
+        temp.attendee_name = curr->attendee_name;
+        temp.next = curr->next;
+
+        delete curr;
+        head = rear = NULL;
+    }
+
+    else  {
+        prev->next = NULL;
+        rear = prev;
+        temp.attended_event = curr->attended_event;
+        temp.attendee_name = curr->attendee_name;
+        temp.next = curr->next;
+
+        delete curr;
+    }
+   
+    
+    length--;
+    cout << "Last attendee  removed." << endl;
+    return temp;
+}
 
    
 
