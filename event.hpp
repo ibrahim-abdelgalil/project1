@@ -78,3 +78,28 @@ void remove_eventbyID(int id)
         cout <<"Event not found"<<endl;
     
 }
+void remove_lastEvent()
+{
+    if (head == NULL)
+    {
+        cout << "No events found!" << endl;
+        return;
+    }
+    if (head->next == NULL)
+    {
+        delete head;
+        head = tail = NULL;
+        cout << "Event removed successfully";
+        return;
+    }
+    event *temp = head;
+    
+    while (temp->next->next != NULL)
+    {
+        temp = temp->next;
+    }
+    delete temp->next;
+    temp->next=NULL;
+    tail = temp;
+    cout << "Event removed successfully" << endl;
+}
