@@ -63,6 +63,7 @@ class attendancequeue
         }
 
     }
+
    attendee* remove_lastattendee () {
      if (isempty()) {
          cout << "NO ATTENDANCE REGISTERED." << endl;
@@ -71,55 +72,35 @@ class attendancequeue
 
      attendee* curr = head;
      attendee* prev = NULL;
-
-     attendee* lastmatch = NULL;
-     attendee* lastmatchPrev = NULL;
      attendee* temp;
 
-    //Finding the last attendee
+  
      while (curr != NULL) {
        {
-             lastmatch = curr;
-             lastmatchPrev = prev;
-         }
+      
          prev = curr;
          curr = curr->next;
      }
-
-     if (lastmatch == NULL) {
-         cout << "NO ATTENDEE FOUND  ";
-         return;
-     }
-
-     // If it's the only attendee in the event 
-     if (lastmatch == head && lastmatch == rear) {
-         temp = lastmatch;
-         delete lastmatch;
+       //if only one attendee
+     if (curr == head && curr==rear) {
+         temp = curr;
+         delete curr;
          head = rear = NULL;
      }
-     // If it's the head of the queuee(the queuee has the attendees of all events)
-     else if (lastmatch == head) {
-         head = head->next;
-         temp = lastmatch;
-         delete lastmatch;
+
+     else  {
+         prev->next = NULL;
+         rear = prev;
+         temp = curr;
+         delete curr;
      }
-     // If it's the rear
-     else if (lastmatch == rear) {
-         lastmatchPrev->next = NULL;
-         rear = lastmatchPrev;
-         temp = lastmatch;
-         delete lastmatch;
-     }
-     // If it's in the middle
-     else {
-         lastmatchPrev->next = lastmatch->next;
-         temp = lastmatch;
-         delete lastmatch;
-     }
+    
      
      length--;
      cout << "Last attendee  removed." << endl;
      return temp;
  }
+
+   
 
 };
