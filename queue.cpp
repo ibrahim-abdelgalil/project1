@@ -1,6 +1,6 @@
 using namespace std;
 #include <iostream>
-
+#include "queue.hpp";
 class attendancequeue
 {
     public:
