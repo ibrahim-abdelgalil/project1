@@ -7,10 +7,10 @@ struct event
     string name;
     event *next;
 };
-event *head =nullptr;
-event *tail = nullptr;
+  event *head =nullptr;
+  event *tail = nullptr;
 
-void add_event(int id, string name)
+ void add_event(int id, string name)
 {
     event *new_event = new event;
     new_event->id = id;
