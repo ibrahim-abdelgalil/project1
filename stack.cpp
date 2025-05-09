@@ -48,7 +48,7 @@ void undoaddevent()
     {
         cout << "Nothing to undo.\n";
     }
-        remove_lastevent();
+        remove_lastEvent();
 }
 
 void undoaddattendace()
@@ -57,10 +57,10 @@ void undoaddattendace()
     {
         cout << "Nothing to undo.\n";
     }
-    remove_lastattndee();
+    remove_lastattendee();
 }
 //z is retrun from removed id
-void undodelete_event(event z)
+void undodelete_event(event *z)
 {
     pushevent(z);
 }
