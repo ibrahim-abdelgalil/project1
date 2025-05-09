@@ -7,7 +7,7 @@
 
 struct stacknode_event {
     event x;
-    stacknode_event* next;
+    stacknode_event* next1;
 };
 
 struct stacknode_attendence {
@@ -18,14 +18,12 @@ struct stacknode_attendence {
 extern stacknode_event* stacktop_event;
 extern stacknode_attendence* stacktop_att;
 
-void pushevent(event ev);
-event popevent();
+void pushevent(event *ev);
 
 void pushattendence(attendancequeue at);
-attendancequeue popeattendence();
 
-event undoaddevent();
-attendancequeue undoaddattendace();
+void undoaddevent();
+void undoaddattendace();
 
 void undodelete_event(event z);
 void undodelete_event(attendancequeue k);
