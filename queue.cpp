@@ -4,16 +4,10 @@ using namespace std;
 class attendancequeue
 {
     public:
-    struct attendee
-    {
-        string attended_event;
-        string attendee_name;
-        attendee* next;
-     
-    };
+   
     attendee *head=NULL, *rear=NULL;
     int length=0;
-public:
+
     bool isempty()
     {
         return length == 0;
