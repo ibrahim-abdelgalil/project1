@@ -1,7 +1,16 @@
 #include <iostream>
 #include <string>
 using namespace std;
+<<<<<<< HEAD
 
+=======
+struct event
+{
+    int id;
+    string name;
+    event *next;
+};
+>>>>>>> Shahdemad05-patch-1
 event *head = NULL;
 event *tail = NULL;
 
